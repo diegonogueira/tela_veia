@@ -1,0 +1,74 @@
+# =====================================================================
+# Configuração do "app" (gerador de vídeos estilo Tela Véia).
+# Tudo aqui é plugável: troque provider/model/voice para experimentar.
+# Flags do CLI sobrepõem este arquivo (ex.: --llm openai:gpt-4o).
+# =====================================================================
+
+llm:
+  provider: claude-cli         # claude-cli (usa sua ASSINATURA Claude Max, zero token pago)
+                               # | anthropic (chave de API, paga) | openai | ollama (local)
+  model: claude-sonnet-4-6     # roteiro: ótimo PT-BR e disciplina factual. (Opus: claude-opus-4-8)
+  max_tokens: 8000
+  temperature: 0.7             # criatividade do TEXTO (os FATOS vêm do dossiê, não do modelo)
+                               # obs.: claude-cli ignora max_tokens/temperature (usa defaults do Claude Code)
+  # Modelo separado para a verificação factual (default: o mesmo do roteiro).
+  factcheck_model:             # ex.: claude-opus-4-8 para checar com mais rigor
+  factcheck_temperature: 0.0
+
+tts:
+  provider: azure              # azure | openai | coqui | piper
+  voice: pt-BR-AntonioNeural   # masculina, natural. Alt: pt-BR-ThalitaNeural (fem), pt-BR-FabioNeural (masc)
+  rate: "+4%"                  # velocidade da fala (SSML)
+  pitch: "+0%"
+  style:                       # alguns voices Azure aceitam: chat, narration-professional, cheerful...
+  # openai: voice=onyx|nova|shimmer...; coqui: speaker_wav=caminho_amostra.wav
+
+image:
+  provider: pollinations       # pollinations (grátis) | openai-image (pago) | none
+  model: flux                  # pollinations: flux | turbo
+  # Quantas artes IA gerar por vídeo (0 = só usar fotos oficiais do TMDb).
+  ai_art_count: 3
+
+data:
+  language: pt-BR              # idioma preferido p/ TMDb/Wikipedia (fallback en-US)
+  region: BR
+  include_wikipedia: true
+  include_omdb: true
+
+video:
+  width: 1920
+  height: 1080
+  fps: 30
+  target_minutes_min: 8        # alvo de duração (orienta o tamanho do roteiro)
+  target_minutes_max: 12
+  ken_burns: true              # zoom/pan lento nas imagens
+  subtitles_burn: true         # gravar legendas no vídeo (além de exportar .srt)
+  intro_seconds: 4
+  credits_seconds: 8
+
+style:
+  # Estética "Tela Véia" (intensidade 0.0 = limpo, 1.0 = bem retrô)
+  tela_veia_intensity: 0.6
+  scanlines: true
+  film_grain: true
+  vignette: true
+  chroma_shift: true           # leve deslocamento de cor (rgbashift)
+  flicker: true
+  color_grade: warm            # warm | sepia | none
+  font:                        # caminho de uma fonte .ttf bold; vazio = autodetect do sistema
+  brand_text: "TELA VÉIA"
+
+music:
+  enabled: true                # usa trilhas de assets/music/ se houver (royalty-free!)
+  volume_db: -22               # volume da música por baixo da narração
+  ducking: true                # abaixa a música quando há narração
+
+credits:
+  # Tudo que for usado entra aqui automaticamente (dados, imagens, música, modelos).
+  on_screen: true              # tela de créditos no fim do vídeo
+  in_description: true         # créditos também no youtube.txt
+
+youtube:
+  upload: false                # manter false: você sobe manualmente
+  category: "24"               # 24 = Entertainment
+  privacy: "private"

@@ -1,0 +1,10 @@
+# Dependências mínimas e robustas (funcionam no Python 3.14).
+# Usamos REST direto (requests) em vez de SDKs pesados (anthropic/openai/azure-speech),
+# que podem não ter wheels para o Python 3.14 ainda. ffmpeg é chamado via subprocess.
+requests>=2.31
+Pillow>=10.0
+PyYAML>=6.0
+
+# --- Opcionais (instale só se for usar) ---
+# faster-whisper>=1.0      # legendas alinhadas com mais precisão (em vez do timing proporcional)
+# TTS>=0.22                # Coqui XTTS-v2 local (TTS gratuita/clonagem de voz, precisa de GPU p/ ser rápido)
